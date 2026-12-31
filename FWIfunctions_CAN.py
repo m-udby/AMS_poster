@@ -338,8 +338,6 @@ def calISI(day_wind,FFMC, day_tas):##REFERENCE THIS TO HERE https://connectsci.a
         
         doy = calendar["time"].dt.dayofyear
         days_in = ((doy - start_doy) % 365) + 1
-
-        # Linearly interpolate against the 10-day lookup table
         xp = np.arange(len(PERCENT_CURED)) * 10
         return np.interp(days_in, xp, PERCENT_CURED)
     curing_factor = np.where(seasonal_curing_xr(day_tas) >= 20.0,
